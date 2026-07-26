@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7BA7BC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="知行工作台">
+<meta name="description" content="初中数学教师 & 宝妈私人智能工作台，双视角一站式管理">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<title>知行工作台 · 初中数学教师 & 宝妈私人智能系统</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- 侧边导航栏 -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">知行工作台</span>
+      </div>
+      <button id="sidebarToggle" class="icon-btn" title="收起侧边栏">«</button>
+    </div>
+    <nav id="navMenu" class="nav-menu"></nav>
+    <div class="sidebar-footer">
+      <button class="btn-cloud" id="cloudSaveBtn" title="云端保存">
+        <span>☁️</span><span class="btn-text">云端保存</span>
+      </button>
+      <div class="save-status" id="saveStatus">已自动保存</div>
+    </div>
+  </aside>
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <button id="sidebarExpand" class="icon-btn hidden" title="展开侧边栏">»</button>
+    <div class="view-switcher">
+      <button class="view-btn active" data-view="teacher">👨‍🏫 教师视角</button>
+      <button class="view-btn" data-view="mommy">👩‍👧 妈妈视角</button>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input type="text" id="globalSearch" placeholder="🔍 全局搜索任务、笔记、资源..." />
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+      <button class="icon-btn-circle" id="voiceBtn" title="小爱语音唤醒">🎤</button>
+      <button class="icon-btn-circle" id="calendarBtn" title="日历待办">📅</button>
+      <button class="icon-btn-circle fav-btn" id="favBtn" title="万能收藏夹">
+        ⭐<span class="fav-count" id="favCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 语音浮层 -->
+  <div id="voiceOverlay" class="voice-overlay hidden">
+    <div class="voice-panel">
+      <div class="voice-wave"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="voice-title">小爱同学聆听中...</div>
+      <div class="voice-text" id="voiceText">请说出指令，例如"打开宠物"、"新建任务"</div>
+      <div class="voice-cmds">
+        <button class="voice-cmd" data-cmd="打开宠物">打开宠物</button>
+        <button class="voice-cmd" data-cmd="新建任务">新建任务</button>
+        <button class="voice-cmd" data-cmd="打开收藏夹">打开收藏夹</button>
+        <button class="voice-cmd" data-cmd="切换妈妈视角">切换妈妈视角</button>
+        <button class="voice-cmd" data-cmd="切换教师视角">切换教师视角</button>
+        <button class="voice-cmd" data-cmd="今日待办">今日待办</button>
+      </div>
+      <button class="voice-close" id="voiceClose">关闭</button>
+    </div>
+  </div>
+
+  <!-- 日历待办浮层 -->
+  <div id="calendarOverlay" class="calendar-overlay hidden">
+    <div class="calendar-panel">
+      <div class="calendar-header">
+        <button id="calPrev">‹</button>
+        <span id="calTitle">2026年7月</span>
+        <button id="calNext">›</button>
+      </div>
+      <div class="calendar-week">
+        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+      </div>
+      <div id="calGrid" class="calendar-grid"></div>
+      <div class="calendar-todos">
+        <h4 id="calDayTitle">今日待办</h4>
+        <ul id="calTodoList"></ul>
+      </div>
+      <button class="calendar-close" id="calendarClose">关闭</button>
+    </div>
+  </div>
+
+  <!-- 收藏夹浮层 -->
+  <div id="favOverlay" class="fav-overlay hidden">
+    <div class="fav-panel">
+      <div class="fav-header">
+        <h3>⭐ 万能收藏夹</h3>
+        <div class="fav-tabs" id="favTabs"></div>
+        <button class="fav-close" id="favClose">✕</button>
+      </div>
+      <div class="fav-list" id="favList"></div>
+      <div class="fav-footer">
+        <button class="btn-export" id="favExport">📤 导出收藏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主工作区 -->
+  <main id="mainArea" class="main-area"></main>
+
+  <!-- Toast提示 -->
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// PWA Service Worker 注册
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(reg => console.log('[PWA] Service Worker 注册成功:', reg.scope))
+      .catch(err => console.warn('[PWA] Service Worker 注册失败:', err));
+  });
+}
+</script>
+</body>
+</html>
